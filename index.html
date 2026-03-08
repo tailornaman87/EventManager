@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Vendor Directory</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'system-ui', 'sans-serif'],
+            display: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #1a0b1a;
+      --card: rgba(45, 27, 51, 0.7);
+      --gold: #d4af37;
+      --rose: #f2a3b7;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: #fdf8ff;
+      font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        sans-serif;
+    }
+
+    .card-surface {
+      background: var(--card);
+      border: 0.5px solid rgba(212, 175, 55, 0.5);
+      backdrop-filter: blur(18px);
+    }
+
+    .text-gold {
+      color: var(--gold);
+    }
+
+    .bg-gold {
+      background-color: var(--gold);
+    }
+
+    .border-gold-soft {
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    .text-fluid-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: clamp(1.9rem, 5vw, 3.1rem);
+    }
+
+    .text-fluid-subtitle {
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    }
+
+    /* Film grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      mix-blend-mode: soft-light;
+      opacity: 0.18;
+      background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+      background-repeat: repeat;
+      background-size: 280px 280px;
+    }
+
+    /* Custom cursor */
+    .custom-cursor-dot,
+    .custom-cursor-ring {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+      transform: translate3d(-999px, -999px, 0);
+    }
+
+    .custom-cursor-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: var(--gold);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.9);
+    }
+
+    .custom-cursor-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1px solid rgba(242, 163, 183, 0.6);
+      box-shadow:
+        0 0 30px rgba(242, 163, 183, 0.3),
+        0 0 55px rgba(212, 175, 55, 0.26);
+    }
+
+    @media (pointer: fine) {
+      body.custom-cursor-enabled {
+        cursor: none;
+      }
+
+      .custom-cursor-dot,
+      .custom-cursor-ring {
+        opacity: 1;
+      }
+    }
+
+    @media (pointer: coarse), (hover: none) {
+      .custom-cursor-dot,
+      .custom-cursor-ring {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Custom cursor elements -->
+  <div id="cursor-dot" class="custom-cursor-dot"></div>
+  <div id="cursor-ring" class="custom-cursor-ring"></div>
+
+  <!-- Film grain -->
+  <div class="grain-overlay"></div>
+
+  <main class="relative z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-14">
+      <!-- Header -->
+      <header class="mb-8 sm:mb-10 lg:mb-12">
+        <p class="uppercase tracking-[0.25em] text-xs sm:text-sm text-gold mb-3">
+          Curated Event Vendors
+        </p>
+        <h1 class="text-fluid-title">
+          The Velvet Ledger
+        </h1>
+        <p class="mt-3 max-w-2xl text-fluid-subtitle text-[#f4e3ff]/80">
+          A discreet directory of event partners across Jaipur, Mumbai, Delhi, and Bangalore.
+          Filter by city, sort by reputation, and tap into a gold-standard roster.
+        </p>
+      </header>
+
+      <!-- Filters -->
+      <section
+        class="mb-8 sm:mb-9 lg:mb-10 border border-gold-soft/40 rounded-2xl card-surface bg-black/10 p-4 sm:p-5 backdrop-blur-md"
+      >
+        <div class="flex flex-col md:flex-row md:items-end gap-4 md:gap-6">
+          <div class="flex-1">
+            <label
+              for="cityFilter"
+              class="block text-xs uppercase tracking-[0.22em] text-[#fdf8ff]/60 mb-2"
+            >
+              City
+            </label>
+            <select
+              id="cityFilter"
+              class="w-full rounded-xl border border-gold-soft bg-black/30 text-sm sm:text-base text-[#fdf8ff] px-3.5 py-3 sm:py-3.5 focus:outline-none focus:ring-1 focus:ring-[var(--gold)]/80 focus:border-[var(--gold)]/80 transition-shadow shadow-[0_0_0_1px_rgba(0,0,0,0.2)]"
+            >
+              <option value="all">All Cities</option>
+              <option value="Jaipur">Jaipur</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Bangalore">Bangalore</option>
+            </select>
+          </div>
+
+          <div class="flex-1 md:max-w-xs">
+            <label
+              for="sortSelect"
+              class="block text-xs uppercase tracking-[0.22em] text-[#fdf8ff]/60 mb-2"
+            >
+              Sort by
+            </label>
+            <select
+              id="sortSelect"
+              class="w-full rounded-xl border border-gold-soft bg-black/30 text-sm sm:text-base text-[#fdf8ff] px-3.5 py-3 sm:py-3.5 focus:outline-none focus:ring-1 focus:ring-[var(--gold)]/80 focus:border-[var(--gold)]/80 transition-shadow shadow-[0_0_0_1px_rgba(0,0,0,0.2)]"
+            >
+              <option value="rating">Rating: High to Low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid -->
+      <section id="vendorGrid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8"
+      >
+        <!-- Cards rendered via JS -->
+      </section>
+
+      <!-- Empty state -->
+      <section id="emptyState" class="hidden mt-10 text-center text-sm text-[#fdf8ff]/60">
+        No vendors found for the current filters.
+      </section>
+    </div>
+  </main>
+
+  <!-- Data & logic -->
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
+
